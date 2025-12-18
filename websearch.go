@@ -1,7 +1,7 @@
 package websearch
 
 import (
-	"websearch/provider"
+	"github.com/the-go-tool/websearch/provider"
 )
 
 // The main web search wrapper

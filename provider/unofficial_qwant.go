@@ -2,13 +2,13 @@ package provider
 
 import (
 	"fmt"
+	"github.com/the-go-tool/websearch/helpers"
+	"github.com/the-go-tool/websearch/provider/errs"
 	"golang.org/x/sync/errgroup"
 	"math"
 	"net/url"
 	"strconv"
 	"sync"
-	"websearch/helpers"
-	"websearch/provider/errs"
 )
 
 // The Unofficial Qwant provider name

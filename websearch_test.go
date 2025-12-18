@@ -3,8 +3,9 @@ package websearch
 import (
 	"errors"
 	"fmt"
-	"websearch/provider"
-	"websearch/provider/errs"
+
+	"github.com/the-go-tool/websearch/provider"
+	"github.com/the-go-tool/websearch/provider/errs"
 )
 
 func ExampleNew_ErrorHandling() {

@@ -2,8 +2,8 @@ package provider
 
 import (
 	"github.com/PuerkitoBio/goquery"
+	"github.com/the-go-tool/websearch/helpers"
 	"net/url"
-	"websearch/helpers"
 )
 
 // The unofficial DuckDuckGo provider name
