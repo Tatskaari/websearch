@@ -52,6 +52,9 @@ func (engine UnofficialDuckDuckGo) Search(query string, count int) (Results, err
 		if len(results) >= count {
 			break
 		}
+		if len(paramsNext) == 0 {
+			break
+		}
 		res, paramsNext, err = engine.nextSearch(paramsNext)
 		if err != nil {
 			return nil, err
@@ -96,8 +99,12 @@ func (engine UnofficialDuckDuckGo) nextSearch(form map[string]string) (Results, 
 	})
 
 	// Fetching next page params
-	paramsNext := map[string]string{}
 	navLinks := doc.Find(".nav-link")
+	if navLinks.Length() == 0 {
+		return results, nil, nil
+	}
+
+	paramsNext := map[string]string{}
 	navLink := navLinks.Get(0)
 	if navLinks.Length() == 2 {
 		navLink = navLinks.Get(1)
@@ -111,6 +118,5 @@ func (engine UnofficialDuckDuckGo) nextSearch(form map[string]string) (Results, 
 		}
 		return ""
 	})
-
 	return results, paramsNext, nil
 }
